@@ -1,0 +1,108 @@
+<div class="container">
+  <h2 class="section-title text-center">Get In Touch</h2>
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="modern-form-container">
+        <div class="form-header text-center mb-4">
+          <div class="icon-circle mb-3">
+            <i class="bi bi-envelope-paper-heart"></i>
+          </div>
+          <p class="text-muted">
+            I'd love to hear from you! Fill out the form below and I'll get back
+            to you as soon as possible.
+          </p>
+        </div>
+        <form
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          class="needs-validation modern-form"
+        >
+          <div class="form-floating mb-4">
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              placeholder="Your Name"
+              formControlName="name"
+              [class.is-invalid]="
+                name?.invalid && (name?.dirty || name?.touched)
+              "
+            />
+            <label for="name" class="form-label">Your Name</label>
+            <div class="invalid-feedback" *ngIf="name?.errors?.['required']">
+              Name is required
+            </div>
+          </div>
+
+          <div class="form-floating mb-4">
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="your@email.com"
+              formControlName="email"
+              [class.is-invalid]="
+                email?.invalid && (email?.dirty || email?.touched)
+              "
+            />
+            <label for="email" class="form-label">Your Email</label>
+            <div class="invalid-feedback" *ngIf="email?.errors?.['required']">
+              Email is required
+            </div>
+            <div class="invalid-feedback" *ngIf="email?.errors?.['email']">
+              Please enter a valid email address
+            </div>
+          </div>
+
+          <div class="form-floating mb-4">
+            <textarea
+              class="form-control"
+              id="message"
+              rows="5"
+              formControlName="message"
+              [class.is-invalid]="
+                message?.invalid && (message?.dirty || message?.touched)
+              "
+            ></textarea>
+            <div class="invalid-feedback" *ngIf="message?.errors?.['required']">
+              Message is required
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="contactForm.invalid || isSubmitting"
+          >
+            <span
+              class="spinner-border spinner-border-sm me-2"
+              *ngIf="isSubmitting"
+            ></span>
+            {{ isSubmitting ? "Sending..." : "Send Message" }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="social-links text-center mt-5">
+      <a
+        href="https://linkedin.com/in/yourusername"
+        target="_blank"
+        class="btn btn-link"
+      >
+        <i class="bi bi-linkedin"></i>
+      </a>
+      <a
+        href="https://github.com/yourusername"
+        target="_blank"
+        class="btn btn-link"
+      >
+        <i class="bi bi-github"></i>
+      </a>
+      <a href="mailto:your.email@example.com" class="btn btn-link">
+        <i class="bi bi-envelope"></i>
+      </a>
+    </div>
+  </div>
+</div>

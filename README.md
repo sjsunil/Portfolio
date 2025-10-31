@@ -1,34 +1,110 @@
-# Portfolio
+# Modern Portfolio Website
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.15.
+A modern, responsive portfolio website built with Angular and Bootstrap, featuring a clean design, smooth animations, and dark/light theme support.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Component-based architecture
+- Responsive design for all devices
+- Dark/Light theme toggle with persistent storage
+- Smooth animations and transitions
+- Bootstrap 5 for styling
+- Section-based layout with smooth scrolling
+- Contact form with validation
+- Modern UI with gradient accents
+
+## Prerequisites
+
+- Node.js (v14 or higher)
+- npm (v6 or higher)
+- Angular CLI (latest version)
+
+## Installation
+
+1. Clone the repository
 
 ```bash
-ng serve
+git clone <repository-url>
+cd portfolio
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+2. Install dependencies
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Start the development server
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+4. Open your browser and navigate to `http://localhost:4200`
 
-To build the project run:
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── components/        # Shared components
+│   │   ├── navbar/
+│   │   ├── footer/
+│   │   └── theme-switcher/
+│   ├── sections/         # Main page sections
+│   │   ├── hero/
+│   │   ├── skills/
+│   │   ├── experience/
+│   │   ├── projects/
+│   │   └── contact/
+│   ├── services/         # Services
+│   │   ├── theme.service.ts
+│   │   └── data.service.ts
+│   └── models/          # Interfaces
+│       ├── project.interface.ts
+│       └── experience.interface.ts
+└── assets/
+    └── images/          # Image assets
+```
+
+## Customization
+
+### Adding Projects
+
+Edit the `projects` array in `src/app/sections/projects/projects.component.ts`:
+
+```typescript
+projects: Project[] = [
+  {
+    id: number,
+    title: string,
+    description: string,
+    technologies: string[],
+    imageUrl: string,
+    githubUrl: string,
+    liveUrl?: string
+  }
+];
+```
+
+### Updating Experience
+
+Edit the `experiences` array in `src/app/sections/experience/experience.component.ts`:
+
+```typescript
+experiences: Experience[] = [
+  {
+    id: number,
+    position: string,
+    company: string,
+    duration: string,
+    description: string[],
+    technologies: string[]
+  }
+];
+```
+
+## Building for Production
 
 ```bash
 ng build

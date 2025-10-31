@@ -1,0 +1,40 @@
+<div class="container">
+  <h2 class="section-title text-center">Work Experience</h2>
+
+  <div class="timeline">
+    <div
+      class="timeline-item"
+      *ngFor="let exp of experiences; let isEven = even"
+      [class.left]="!isEven"
+      [class.right]="isEven"
+    >
+      <div class="timeline-content">
+        <div class="modern-card">
+          <div class="card-content">
+            <div class="card-header">
+              <h3 class="position-title">{{ exp.position }}</h3>
+              <h4 class="company-name">{{ exp.company }}</h4>
+              <p class="duration">{{ exp.duration }}</p>
+            </div>
+
+            <ul class="achievement-list">
+              <li
+                *ngFor="let point of exp.description"
+                class="achievement-item"
+              >
+                <i class="bi bi-arrow-right-circle text-accent me-2"></i>
+                {{ point }}
+              </li>
+            </ul>
+
+            <div class="technologies">
+              <span *ngFor="let tech of exp.technologies" class="tech-badge">
+                {{ tech }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

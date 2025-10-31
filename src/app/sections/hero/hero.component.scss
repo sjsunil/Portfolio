@@ -1,0 +1,27 @@
+.profile-image-container {
+  .glass-card {
+    position: relative;
+    overflow: hidden;
+
+    img {
+      transition: opacity 0.3s ease-in-out;
+
+      &.position-absolute {
+        top: 0;
+        left: 0;
+        z-index: 2;
+      }
+    }
+  }
+}
+
+.loading-spinner {
+  z-index: 3;
+}
+
+.display-4 {
+  background: linear-gradient(45deg, #007bff, #00ff88);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
